@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103c59"><meta name="description" content="تطبيق المركز التقني للطاقة الشمسية">
+<link rel="manifest" href="manifest.webmanifest">
+<title>المركز التقني للطاقة الشمسية</title>
+<style>
+:root{--navy:#103c59;--green:#148363;--bg:#f4f7f8;--muted:#667782}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:#173042}
+header{background:linear-gradient(130deg,#103c59,#176d70);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#fff;color:#148363;display:grid;place-items:center;font-size:27px}
+h1{font-size:20px;margin:0 0 5px}header p{margin:0;color:#d8e9ed;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 14px}
+nav button,.btn{border:0;border-radius:12px;padding:12px 8px;background:#e5edf0;color:#234457;font-weight:bold;font-size:13px;cursor:pointer}
+nav button.active,.btn.primary{background:var(--green);color:white}
+.panel,.card{background:white;border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #193c5010}
+h2{font-size:18px;margin:4px 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border:1px solid #e4ebee;border-radius:14px;padding:15px;background:white;text-align:right;cursor:pointer}
+.tile b{display:block;margin:7px 0}.tile span{font-size:25px}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input,textarea,select{width:100%;border:1px solid #d5e0e5;border-radius:11px;padding:12px;font:inherit;background:#fff}
+textarea{min-height:86px;resize:vertical}.btn{display:inline-block;margin-top:12px;padding:12px 16px}.btn.full{width:100%}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.tag{font-size:11px;background:#e4f4ed;color:#14734f;border-radius:30px;padding:5px 9px}
+.item{border:1px solid #e6edef;border-radius:12px;padding:12px;margin:9px 0}.item h3{margin:0 0 5px;font-size:15px}
+.hidden{display:none!important}.warning{background:#fff5df;color:#775516;padding:12px;border-radius:12px;font-size:12px;line-height:1.7}
+footer{text-align:center;color:#71818a;font-size:11px;padding:18px}
+a{color:inherit}.whatsapp{background:#168b58;color:white}
+@media(min-width:600px){main{padding-top:20px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">☀</div><div><h1>المركز التقني للطاقة الشمسية</h1><p>تركيب وصيانة أجهزة تسخين المياه بالطاقة الشمسية</p></div></div></header>
+<main>
+<nav id="nav">
+<button class="active" data-page="home">الرئيسية</button><button data-page="products">الأجهزة</button><button data-page="request">طلب خدمة</button><button data-page="warranty">الكفالات</button>
+</nav>
+<section id="home" class="page">
+ <div class="panel"><h2>أهلاً وسهلاً بكم</h2><p class="muted">خدمات تركيب وصيانة ومتابعة أجهزة الطاقة الشمسية. تصفح الأجهزة أو أرسل طلبك مباشرة إلى المركز.</p>
+ <div class="grid">
+  <button class="tile" data-go="request"><span>🛠️</span><b>طلب صيانة</b><small class="muted">اطلب زيارة فني</small></button>
+  <button class="tile" data-go="request"><span>☀️</span><b>طلب تركيب</b><small class="muted">استفسر عن جهاز جديد</small></button>
+  <button class="tile" data-go="products"><span>📦</span><b>عرض الأجهزة</b><small class="muted">المواصفات والأسعار</small></button>
+  <button class="tile" data-go="warranty"><span>🛡️</span><b>الكفالات</b><small class="muted">استفسار عن الكفالة</small></button>
+ </div></div>
+ <div class="panel"><h2>تواصل معنا</h2><p class="muted">اختر الرقم المناسب للتواصل عبر واتساب.</p>
+ <a class="btn whatsapp full" target="_blank" href="https://wa.me/963932908175">واتساب 0932908175</a>
+ <a class="btn whatsapp full" target="_blank" href="https://wa.me/963944281728">واتساب 0944281728</a></div>
+</section>
+<section id="products" class="page hidden"><div class="panel"><h2>أجهزتنا</h2><p class="muted">تواصل مع المركز لمعرفة السعر والتوفر. يمكن للإدارة إضافة المنتجات بعد تفعيل قاعدة البيانات.</p><div id="productList"></div></div></section>
+<section id="request" class="page hidden"><div class="panel"><h2>طلب صيانة أو تركيب</h2>
+<form id="requestForm">
+<label>نوع الخدمة</label><select id="service"><option>صيانة</option><option>تركيب جهاز جديد</option></select>
+<label>الاسم الكامل</label><input id="customer" required placeholder="اسمك">
+<label>رقم الهاتف</label><input id="phone" required inputmode="tel" placeholder="رقم الموبايل">
+<label>العنوان والمنطقة</label><input id="address" required placeholder="المنطقة والشارع">
+<label>تفاصيل الطلب</label><textarea id="details" placeholder="نوع الجهاز أو العطل..."></textarea>
+<button class="btn primary full" type="submit">إرسال الطلب عبر واتساب</button>
+</form><p class="muted">سيتم فتح واتساب برسالة جاهزة لإرسال طلبك للمركز.</p></div></section>
+<section id="warranty" class="page hidden"><div class="panel"><h2>استفسار عن الكفالة</h2><form id="warrantyForm">
+<label>اسم الزبون</label><input id="wname" required placeholder="الاسم الكامل">
+<label>رقم الهاتف أو رقم الكفالة</label><input id="wref" required placeholder="رقم الهاتف أو الكفالة">
+<label>تفاصيل إضافية</label><textarea id="wdetails" placeholder="نوع الجهاز وتاريخ التركيب إن وجد"></textarea>
+<button class="btn primary full" type="submit">استفسار عبر واتساب</button></form></div></section>
+<section id="admin" class="page hidden"><div class="panel"><h2>لوحة إدارة المركز</h2><div id="adminGate">
+<p class="muted">الدخول مخصص لصاحب المركز. عيّن كلمة مرور محلية لهذه النسخة التجريبية.</p>
+<label>كلمة مرور الإدارة</label><input id="adminPass" type="password" placeholder="كلمة المرور">
+<button id="savePass" class="btn primary full">حفظ كلمة المرور</button>
+<button id="loginAdmin" class="btn full">دخول الإدارة</button>
+</div><div id="adminArea" class="hidden">
+<div class="warning">هذه لوحة تجريبية تحفظ البيانات على هذا الجهاز فقط. المزامنة السحابية وتسجيل الدخول بالبصمة يحتاجان إعداد خادم وتطبيق أندرويد فعلي.</div>
+<h3>إضافة جهاز</h3><label>اسم الجهاز</label><input id="pname" placeholder="مثلاً جهاز 30 أنبوب"><label>السعر بالليرة السورية</label><input id="pprice" inputmode="numeric" placeholder="السعر"><button id="addProduct" class="btn primary full">إضافة الجهاز</button>
+<h3>المنتجات المسجلة</h3><div id="adminProducts"></div>
+<button id="logout" class="btn full">تسجيل الخروج</button>
+</div></div></section>
+<footer>© المركز التقني للطاقة الشمسية</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function getProducts(){try{return JSON.parse(localStorage.getItem('solar_products')||'[]')}catch{return []}}
+function renderProducts(){let p=getProducts();$('productList').innerHTML=p.length?p.map(x=>`<div class="item"><div class="row"><h3>${escapeHtml(x.name)}</h3><span class="tag">${Number(x.price).toLocaleString('ar-SY')} ل.س</span></div></div>`).join(''):'<p class="muted">سيتم إضافة الأجهزة والأسعار قريباً. للاستفسار تواصل معنا عبر واتساب.</p>';$('adminProducts').innerHTML=p.length?p.map((x,i)=>`<div class="item row"><span>${escapeHtml(x.name)} – ${Number(x.price).toLocaleString('ar-SY')} ل.س</span><button class="btn" onclick="removeProduct(${i})">حذف</button></div>`).join(''):'<p class="muted">لا توجد أجهزة مضافة.</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.removeProduct=i=>{let p=getProducts();p.splice(i,1);localStorage.setItem('solar_products',JSON.stringify(p));renderProducts()}
+$('requestForm').onsubmit=e=>{e.preventDefault();let msg=`طلب ${$('service').value}%0Aالاسم: ${encodeURIComponent($('customer').value)}%0Aالهاتف: ${encodeURIComponent($('phone').value)}%0Aالعنوان: ${encodeURIComponent($('address').value)}%0Aالتفاصيل: ${encodeURIComponent($('details').value)}`;window.open('https://wa.me/963932908175?text='+msg,'_blank')};
+$('warrantyForm').onsubmit=e=>{e.preventDefault();let msg=`استفسار كفالة%0Aالاسم: ${encodeURIComponent($('wname').value)}%0Aالرقم: ${encodeURIComponent($('wref').value)}%0Aالتفاصيل: ${encodeURIComponent($('wdetails').value)}`;window.open('https://wa.me/963932908175?text='+msg,'_blank')};
+$('savePass').onclick=()=>{if(!$('adminPass').value)return alert('أدخل كلمة مرور');localStorage.setItem('solar_admin_pass', $('adminPass').value);alert('تم حفظ كلمة المرور على هذا الجهاز')};
+$('loginAdmin').onclick=()=>{let p=localStorage.getItem('solar_admin_pass');if(!p)return alert('احفظ كلمة المرور أولاً');if($('adminPass').value!==p)return alert('كلمة المرور غير صحيحة');$('adminGate').classList.add('hidden');$('adminArea').classList.remove('hidden');renderProducts()};
+$('addProduct').onclick=()=>{let n=$('pname').value.trim(),v=$('pprice').value.trim();if(!n||!v||isNaN(Number(v)))return alert('أدخل اسم الجهاز وسعراً صحيحاً');let p=getProducts();p.push({name:n,price:Number(v)});localStorage.setItem('solar_products',JSON.stringify(p));$('pname').value='';$('pprice').value='';renderProducts()};
+$('logout').onclick=()=>{$('adminArea').classList.add('hidden');$('adminGate').classList.remove('hidden');$('adminPass').value=''};
+renderProducts();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
